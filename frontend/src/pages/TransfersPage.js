@@ -145,12 +145,12 @@ export default function TransfersPage() {
 
               <div className="space-y-2">
                 <Label htmlFor="from_team_id">Équipe d'origine</Label>
-                <Select value={formData.from_team_id} onValueChange={(value) => setFormData({...formData, from_team_id: value})}>
+                <Select value={formData.from_team_id || "none"} onValueChange={(value) => setFormData({...formData, from_team_id: value === "none" ? "" : value})}>
                   <SelectTrigger data-testid="from-team-select">
                     <SelectValue placeholder="Équipe actuelle" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">Aucune équipe</SelectItem>
+                    <SelectItem value="none">Aucune équipe</SelectItem>
                     {teams.map(team => (
                       <SelectItem key={team.id} value={team.id}>{team.name}</SelectItem>
                     ))}
