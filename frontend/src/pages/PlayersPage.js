@@ -63,11 +63,28 @@ export default function PlayersPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      // Clean data - remove empty strings, convert jersey_number to number
+      const cleanData = { ...formData };
+      if (!cleanData.parent_email || cleanData.parent_email.trim() === '') {
+        delete cleanData.parent_email;
+      }
+      if (!cleanData.team_id || cleanData.team_id === '') {
+        delete cleanData.team_id;
+      }
+      if (!cleanData.position || cleanData.position.trim() === '') {
+        delete cleanData.position;
+      }
+      if (!cleanData.jersey_number || cleanData.jersey_number === '') {
+        delete cleanData.jersey_number;
+      } else {
+        cleanData.jersey_number = parseInt(cleanData.jersey_number);
+      }
+      
       if (editingPlayer) {
-        await axios.put(`${API_URL}/players/${editingPlayer.id}`, formData);
+        await axios.put(`${API_URL}/players/${editingPlayer.id}`, cleanData);
         toast.success('Joueur modifié avec succès');
       } else {
-        await axios.post(`${API_URL}/players`, formData);
+        await axios.post(`${API_URL}/players`, cleanData);
         toast.success('Joueur ajouté avec succès');
       }
       setDialogOpen(false);
