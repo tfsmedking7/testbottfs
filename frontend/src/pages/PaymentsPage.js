@@ -57,8 +57,10 @@ export default function PaymentsPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const user = JSON.parse(localStorage.getItem('user') || '{}');
-      await axios.post(`${API_URL}/payments`, { ...formData, created_by: user.id || 'admin' });
+      // Get current user from auth
+      const meResponse = await axios.get(`${API_URL}/auth/me`);
+      const currentUser = meResponse.data;
+      await axios.post(`${API_URL}/payments`, { ...formData, created_by: currentUser.id });
       toast.success('Paiement enregistré avec succès');
       setDialogOpen(false);
       resetForm();
