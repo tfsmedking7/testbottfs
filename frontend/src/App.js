@@ -63,11 +63,21 @@ const AppRoutes = () => {
         <Route path="players" element={<PlayersPage />} />
         <Route path="transfers" element={<TransfersPage />} />
         <Route path="contracts" element={<ContractsPage />} />
-        <Route path="school/*" element={<div className="text-center py-12"><h2 className="text-2xl font-bold">École</h2><p className="text-muted-foreground mt-2">Page en construction</p></div>} />
+        <Route path="school/dashboard" element={<SchoolDashboardPage />} />
+        <Route path="school/programs" element={<ProgramsPage />} />
+        <Route path="school/inscriptions" element={<InscriptionsPage />} />
         <Route path="school/payments" element={<PaymentsPage />} />
+        <Route path="school/reports" element={<div className="text-center py-12"><h2 className="text-2xl font-bold">Rapports</h2><p className="text-muted-foreground mt-2">Page en construction</p></div>} />
         <Route path="matches" element={<MatchesPage />} />
-        <Route path="matches/*" element={<div className="text-center py-12"><h2 className="text-2xl font-bold">Matchs</h2><p className="text-muted-foreground mt-2">Page en construction</p></div>} />
+        <Route path="matches/dashboard" element={<MatchStatisticsPage />} />
+        <Route path="matches/calendar" element={<div className="text-center py-12"><h2 className="text-2xl font-bold">Calendrier</h2><p className="text-muted-foreground mt-2">Page en construction</p></div>} />
+        <Route path="matches/competitions" element={<CompetitionsPage />} />
+        <Route path="matches/statistics" element={<MatchStatisticsPage />} />
+        <Route path="matches/create" element={<MatchesPage />} />
         <Route path="settings/*" element={<SettingsPage />} />
+        <Route path="settings/fields" element={<SettingsPage><FieldsPage /></SettingsPage>} />
+        <Route path="settings/seasons" element={<SettingsPage><SeasonsPage /></SettingsPage>} />
+        <Route path="settings/pricing" element={<SettingsPage><PricingPage /></SettingsPage>} />
       </Route>
 
       <Route path="*" element={<Navigate to="/dashboard" />} />
