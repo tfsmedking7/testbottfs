@@ -52,7 +52,7 @@ const AppRoutes = () => {
         <Route path="clubs" element={<ClubsPage />} />
         <Route path="teams" element={<TeamsPage />} />
         <Route path="players" element={<PlayersPage />} />
-        <Route path="transfers" element={<div className="text-center py-12"><h2 className="text-2xl font-bold">Transferts</h2><p className="text-muted-foreground mt-2">Page en construction</p></div>} />
+        <Route path="transfers" element={<TransfersPage />} />
         <Route path="contracts" element={<div className="text-center py-12"><h2 className="text-2xl font-bold">Contrats</h2><p className="text-muted-foreground mt-2">Page en construction</p></div>} />
         <Route path="school/*" element={<div className="text-center py-12"><h2 className="text-2xl font-bold">École</h2><p className="text-muted-foreground mt-2">Page en construction</p></div>} />
         <Route path="school/payments" element={<PaymentsPage />} />
