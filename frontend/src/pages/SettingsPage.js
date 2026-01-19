@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
@@ -10,9 +11,11 @@ import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
 
-export default function SettingsPage() {
+export default function SettingsPage({ children }) {
   const { t } = useLanguage();
   const { user } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [loading, setLoading] = useState(true);
   const [academySettings, setAcademySettings] = useState({
     academy_name: '',
@@ -66,6 +69,32 @@ export default function SettingsPage() {
     return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div></div>;
   }
 
+  // If children are passed, render them directly (for nested routes)
+  if (children) {
+    return <div className="space-y-6 animate-in fade-in">{children}</div>;
+  }
+
+  // Get current tab from URL
+  const getCurrentTab = () => {
+    const path = location.pathname;
+    if (path.includes('/fields')) return 'fields';
+    if (path.includes('/seasons')) return 'seasons';
+    if (path.includes('/pricing')) return 'pricing';
+    if (path.includes('/users')) return 'users';
+    return 'academy';
+  };
+
+  const handleTabChange = (value) => {
+    const routes = {
+      academy: '/settings/academy',
+      fields: '/settings/fields',
+      seasons: '/settings/seasons',
+      pricing: '/settings/pricing',
+      users: '/settings/users'
+    };
+    navigate(routes[value] || '/settings/academy');
+  };
+
   return (
     <div className="space-y-6 animate-in fade-in" data-testid="settings-page">
       <div>
@@ -73,7 +102,7 @@ export default function SettingsPage() {
         <p className="text-muted-foreground mt-2">Paramètres de l'académie</p>
       </div>
 
-      <Tabs defaultValue="academy" className="space-y-6">
+      <Tabs value={getCurrentTab()} onValueChange={handleTabChange} className="space-y-6">
         <TabsList>
           <TabsTrigger value="academy" data-testid="academy-tab">{t('academySettings')}</TabsTrigger>
           <TabsTrigger value="fields">{t('fieldsLocations')}</TabsTrigger>
@@ -193,7 +222,7 @@ export default function SettingsPage() {
         <TabsContent value="fields">
           <Card>
             <CardContent className="py-12 text-center">
-              <p className="text-muted-foreground">Gestion des terrains - En construction</p>
+              <p className="text-muted-foreground">Utilisez la navigation ci-dessus</p>
             </CardContent>
           </Card>
         </TabsContent>
@@ -201,7 +230,7 @@ export default function SettingsPage() {
         <TabsContent value="seasons">
           <Card>
             <CardContent className="py-12 text-center">
-              <p className="text-muted-foreground">Gestion des saisons - En construction</p>
+              <p className="text-muted-foreground">Utilisez la navigation ci-dessus</p>
             </CardContent>
           </Card>
         </TabsContent>
@@ -209,7 +238,7 @@ export default function SettingsPage() {
         <TabsContent value="pricing">
           <Card>
             <CardContent className="py-12 text-center">
-              <p className="text-muted-foreground">Gestion des tarifs - En construction</p>
+              <p className="text-muted-foreground">Utilisez la navigation ci-dessus</p>
             </CardContent>
           </Card>
         </TabsContent>
