@@ -1,53 +1,80 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from '@/contexts/AuthContext';
+import { LanguageProvider } from '@/contexts/LanguageContext';
+import { Toaster } from '@/components/ui/sonner';
+import DashboardLayout from '@/components/DashboardLayout';
+import LoginPage from '@/pages/LoginPage';
+import DashboardPage from '@/pages/DashboardPage';
+import ClubsPage from '@/pages/ClubsPage';
+import TeamsPage from '@/pages/TeamsPage';
+import PlayersPage from '@/pages/PlayersPage';
+import PaymentsPage from '@/pages/PaymentsPage';
+import MatchesPage from '@/pages/MatchesPage';
+import SettingsPage from '@/pages/SettingsPage';
+import '@/App.css';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const PrivateRoute = ({ children }) => {
+  const { isAuthenticated, loading } = useAuth();
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+  return isAuthenticated ? children : <Navigate to="/login" />;
+};
+
+const AppRoutes = () => {
+  const { isAuthenticated } = useAuth();
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
+    <Routes>
+      <Route 
+        path="/login" 
+        element={isAuthenticated ? <Navigate to="/dashboard" /> : <LoginPage />} 
+      />
+      
+      <Route
+        path="/"
+        element={
+          <PrivateRoute>
+            <DashboardLayout />
+          </PrivateRoute>
+        }
+      >
+        <Route index element={<Navigate to="/dashboard" />} />
+        <Route path="dashboard" element={<DashboardPage />} />
+        <Route path="clubs" element={<ClubsPage />} />
+        <Route path="teams" element={<TeamsPage />} />
+        <Route path="players" element={<PlayersPage />} />
+        <Route path="transfers" element={<div className="text-center py-12"><h2 className="text-2xl font-bold">Transferts</h2><p className="text-muted-foreground mt-2">Page en construction</p></div>} />
+        <Route path="contracts" element={<div className="text-center py-12"><h2 className="text-2xl font-bold">Contrats</h2><p className="text-muted-foreground mt-2">Page en construction</p></div>} />
+        <Route path="school/*" element={<div className="text-center py-12"><h2 className="text-2xl font-bold">École</h2><p className="text-muted-foreground mt-2">Page en construction</p></div>} />
+        <Route path="school/payments" element={<PaymentsPage />} />
+        <Route path="matches" element={<MatchesPage />} />
+        <Route path="matches/*" element={<div className="text-center py-12"><h2 className="text-2xl font-bold">Matchs</h2><p className="text-muted-foreground mt-2">Page en construction</p></div>} />
+        <Route path="settings/*" element={<SettingsPage />} />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/dashboard" />} />
+    </Routes>
   );
 };
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <LanguageProvider>
+        <AuthProvider>
+          <AppRoutes />
+          <Toaster position="top-right" richColors />
+        </AuthProvider>
+      </LanguageProvider>
+    </BrowserRouter>
   );
 }
 
