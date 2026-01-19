@@ -13,6 +13,7 @@ import PaymentsPage from '@/pages/PaymentsPage';
 import MatchesPage from '@/pages/MatchesPage';
 import SettingsPage from '@/pages/SettingsPage';
 import TransfersPage from '@/pages/TransfersPage';
+import ContractsPage from '@/pages/ContractsPage';
 import '@/App.css';
 
 const PrivateRoute = ({ children }) => {
