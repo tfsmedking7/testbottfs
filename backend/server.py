@@ -1284,6 +1284,12 @@ async def delete_user(user_id: str, current_user: dict = Depends(get_current_use
     await log_audit(current_user["id"], "DELETE", "user", user_id)
     return {"message": "User deleted successfully"}
 
+# Import and include extensions router
+from extensions import create_extensions_router
+
+extensions_router = create_extensions_router(db, get_current_user)
+api_router.include_router(extensions_router, tags=["extensions"])
+
 # Include the router in the main app
 app.include_router(api_router)
 
