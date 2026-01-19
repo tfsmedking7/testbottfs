@@ -15,10 +15,13 @@ import { toast } from 'sonner';
 
 export default function PlayersPage() {
   const { t } = useLanguage();
+  const navigate = useNavigate();
   const [players, setPlayers] = useState([]);
+  const [playersWithDocs, setPlayersWithDocs] = useState([]);
   const [teams, setTeams] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const [docFilter, setDocFilter] = useState('all'); // all, complete, incomplete
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingPlayer, setEditingPlayer] = useState(null);
   const [formData, setFormData] = useState({
@@ -45,7 +48,32 @@ export default function PlayersPage() {
   const fetchPlayers = async () => {
     try {
       const response = await axios.get(`${API_URL}/players`);
-      setPlayers(response.data);
+      const playersData = response.data;
+      
+      // Fetch documents for each player
+      const playersWithDocsData = await Promise.all(
+        playersData.map(async (player) => {
+          try {
+            const docsResponse = await axios.get(`${API_URL}/players/${player.id}/documents`);
+            return {
+              ...player,
+              documents: docsResponse.data.documents || [],
+              completion_percentage: docsResponse.data.completion_percentage || 0,
+              missing_documents: docsResponse.data.missing_documents || []
+            };
+          } catch (error) {
+            return {
+              ...player,
+              documents: [],
+              completion_percentage: 0,
+              missing_documents: ['j6', 'photos', 'school_certificate', 'club_commitment', 'birth_certificate']
+            };
+          }
+        })
+      );
+      
+      setPlayers(playersData);
+      setPlayersWithDocs(playersWithDocsData);
     } catch (error) {
       console.error('Failed to fetch players:', error);
       toast.error('Erreur lors du chargement des joueurs');
