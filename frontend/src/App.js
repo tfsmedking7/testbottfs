@@ -14,6 +14,14 @@ import MatchesPage from '@/pages/MatchesPage';
 import SettingsPage from '@/pages/SettingsPage';
 import TransfersPage from '@/pages/TransfersPage';
 import ContractsPage from '@/pages/ContractsPage';
+import SchoolDashboardPage from '@/pages/school/SchoolDashboardPage';
+import ProgramsPage from '@/pages/school/ProgramsPage';
+import InscriptionsPage from '@/pages/school/InscriptionsPage';
+import CompetitionsPage from '@/pages/matches/CompetitionsPage';
+import MatchStatisticsPage from '@/pages/matches/MatchStatisticsPage';
+import FieldsPage from '@/pages/settings/FieldsPage';
+import SeasonsPage from '@/pages/settings/SeasonsPage';
+import PricingPage from '@/pages/settings/PricingPage';
 import '@/App.css';
 
 const PrivateRoute = ({ children }) => {
