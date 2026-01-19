@@ -1,0 +1,119 @@
+{
+  "identity": {
+    "name": "TOUZANI ELITE ACADEMY",
+    "tone": "Professional, Dynamic, Disciplined, Elite",
+    "keywords": ["Performance", "Growth", "Tactical", "Global"],
+    "languages": ["fr", "ar"],
+    "default_language": "fr"
+  },
+  "typography": {
+    "primary_font": "IBM Plex Sans",
+    "heading_font": "Chivo",
+    "arabic_font": "Cairo",
+    "scale": {
+      "h1": "text-4xl md:text-5xl font-black tracking-tight uppercase",
+      "h2": "text-3xl font-bold tracking-tight",
+      "h3": "text-2xl font-bold",
+      "body": "text-base font-normal leading-relaxed",
+      "small": "text-sm font-medium text-muted-foreground",
+      "label": "text-xs font-bold uppercase tracking-wider text-muted-foreground"
+    },
+    "imports": [
+      "@import url('https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;700;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Cairo:wght@300;400;600;700;900&display=swap');"
+    ]
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#15803d",
+        "foreground": "#ffffff",
+        "hover": "#166534"
+      },
+      "secondary": {
+        "DEFAULT": "#0f172a",
+        "foreground": "#ffffff"
+      },
+      "accent": {
+        "DEFAULT": "#22c55e",
+        "foreground": "#020617"
+      },
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "border": "#e2e8f0",
+      "muted": "#f1f5f9",
+      "danger": "#ef4444",
+      "warning": "#f59e0b",
+      "success": "#10b981"
+    },
+    "gradients": {
+      "hero": "bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900",
+      "brand": "bg-gradient-to-r from-green-700 to-emerald-600",
+      "card_hover": "hover:bg-slate-50 transition-colors duration-200"
+    }
+  },
+  "layout": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "sidebar_width": "w-64",
+    "header_height": "h-16",
+    "radius": "rounded-lg",
+    "spacing": {
+      "section": "py-12 md:py-16",
+      "card_padding": "p-6"
+    },
+    "rtl_strategy": "Use logical properties (ps-*, pe-*, ms-*, me-*, start-*, end-*) instead of left/right. Ensure dir='rtl' is set on the root for Arabic."
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 rounded-md font-medium transition-all active:scale-95",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-4 py-2 rounded-md font-medium",
+      "outline": "border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 rounded-md font-medium",
+      "ghost": "hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 rounded-md font-medium"
+    },
+    "cards": {
+      "base": "bg-card text-card-foreground rounded-lg border shadow-sm",
+      "hover": "hover:shadow-md transition-shadow duration-200",
+      "stats": "flex flex-col gap-2 p-6 bg-white border rounded-xl shadow-sm hover:border-green-500/50 transition-colors"
+    },
+    "inputs": {
+      "base": "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+    },
+    "tables": {
+      "wrapper": "w-full overflow-auto rounded-md border",
+      "header": "bg-muted/50 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider",
+      "row": "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted"
+    }
+  },
+  "assets": {
+    "images": {
+      "login_hero": "https://images.unsplash.com/photo-1708728458780-b71a224c8c4c?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "coach_placeholder": "https://images.unsplash.com/photo-1637559508411-e6d65573efff?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "player_placeholder": "https://images.unsplash.com/photo-1602339824025-b1b13c64ce56?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "training_bg": "https://images.unsplash.com/photo-1744565473172-a3c64b1e1bbb?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "stadium_wide": "https://images.unsplash.com/photo-1657977727664-43b1260cff11?crop=entropy&cs=srgb&fm=jpg&q=85"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-width={1.5} size={20}"
+    }
+  },
+  "motion": {
+    "transitions": "transition-all duration-200 ease-in-out",
+    "hover_lift": "hover:-translate-y-1 hover:shadow-lg",
+    "fade_in": "animate-in fade-in duration-500",
+    "slide_up": "animate-in slide-in-from-bottom-4 duration-500"
+  },
+  "universal_guidelines": [
+    "Use 'Chivo' for all headings to give a sporty, authoritative feel.",
+    "Use 'IBM Plex Sans' for data tables and body text for maximum legibility.",
+    "For Arabic content, switch font-family to 'Cairo' via a utility class or global selector.",
+    "Implement Dark Mode toggle but default to Light Mode for administrative tasks.",
+    "Use 'Green-700' (#15803d) as the primary brand color, representing the pitch.",
+    "Ensure all layouts support RTL. Use 'flex-row-reverse' or logical properties where necessary.",
+    "Cards should have a subtle border and shadow-sm. Avoid heavy drop shadows.",
+    "Use 'lucide-react' for icons. Keep them thin (stroke-1.5) and elegant.",
+    "Interactive elements must have a clear focus state for accessibility.",
+    "All buttons and inputs must have 'rounded-md' (6px) or 'rounded-lg' (8px). No fully rounded pills unless for status badges.",
+    "Status badges (Active, Injured, Pending) should use subtle backgrounds (bg-green-100 text-green-800) not solid colors."
+  ],
+  "instructions_to_main_agent": "You are building the frontend for Touzani Elite Academy. Follow these guidelines strictly. Use the provided image URLs for placeholders. Ensure the 'School' and 'Match' modules feel distinct but part of the same system. The 'Match' module can lean darker/sportier. The 'School' module should be cleaner/lighter. ALWAYS use logical CSS properties (ps, pe, ms, me) for RTL support."
+}
