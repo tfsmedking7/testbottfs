@@ -96,10 +96,15 @@ export default function TransfersPage() {
   };
 
   const handlePlayerChange = (playerId) => {
-    setFormData({ ...formData, player_id: playerId });
     const player = players.find(p => p.id === playerId);
-    if (player && player.team_id) {
-      setFormData(prev => ({ ...prev, player_id: playerId, from_team_id: player.team_id }));
+    if (player) {
+      setFormData(prev => ({ 
+        ...prev, 
+        player_id: playerId, 
+        from_team_id: player.team_id || '' 
+      }));
+    } else {
+      setFormData(prev => ({ ...prev, player_id: playerId }));
     }
   };
 
